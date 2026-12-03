@@ -1,19 +1,13 @@
-
 import os
 from typing import TypedDict
-
 from dotenv import load_dotenv
 from google import genai
 from langgraph.graph import StateGraph, START, END
-
 load_dotenv()
-
 # Gemini API connection
 api_key = os.getenv("GEMINI_API_KEY")
-
 if not api_key:
     raise ValueError("Gemini API key .env file mein nahi mili.")
-
 client = genai.Client(api_key=api_key)
 
 
